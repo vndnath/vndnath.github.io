@@ -1,4 +1,4 @@
-# Nathanael Wayashe - PROG 102 Portfolio
+# Nathanael Wayashe - Portfolio
 
 Live site: this repo is published with GitHub Pages at https://vndnath.github.io.
 
