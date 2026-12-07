@@ -16,11 +16,11 @@
 <div class="links"><a class="btn" href="../code/ConfettiBurst.pde.txt">View full code</a></div>
 
 <h2>Description</h2>
-<p>This one was for practicing classes and objects. Every click creates 60 <code>Confetti</code> objects at the mouse. Each piece gets its own speed, size, spin and color, then gravity pulls it down while it wobbles a little side to side. Pieces get deleted once they fall off the screen, and <kbd>c</kbd> clears everything.</p>
+<p>This one was for classes and objects. When you click, it makes 60 <code>Confetti</code> objects where your mouse is. Each one has its own speed, size, spin and color, and then gravity pulls it down while it wobbles a bit. They get deleted when they fall off the screen, and <kbd>c</kbd> clears it.</p>
 <figure class=""><img src="../images/confetti.png" alt="Colorful confetti pieces flying on a dark background" loading="lazy"><figcaption>Three bursts mid-air</figcaption></figure>
 
-<h2>How I solved it</h2>
-<p>I made a <code>Confetti</code> class so each piece keeps track of its own position and movement. The constructor randomizes everything, so no two pieces are the same. <code>update()</code> adds gravity to the y speed, slows the x speed a little for air resistance, and adds a sine wave so it wobbles like real paper.</p>
+<h2>How I did it</h2>
+<p>The <code>Confetti</code> class keeps track of each piece's position and movement. Everything gets randomized in the constructor so they all look different. In <code>update()</code> I add gravity to the y speed, slow down the x speed a little (kind of like air resistance), and use <code>sin()</code> so it wobbles side to side like paper.</p>
 <pre><code class="java">void update() {
   yspeed += 0.25;      // gravity
   xspeed *= 0.99;      // air resistance
@@ -28,7 +28,7 @@
   y += yspeed;
   angle += spin;
 }</code></pre>
-<p>All the pieces live in an <code>ArrayList</code>. The bug I had to figure out was removing pieces while looping through the list, which skipped items. Looping <b>backwards</b> fixed it, because removing something doesn't shift the pieces you haven't checked yet.</p>
+<p>All the pieces are in an <code>ArrayList</code>. I had a bug where removing pieces in the loop made it skip some. Going through the list <b>backwards</b> fixed it, since removing one doesn't move the ones you haven't gotten to yet.</p>
 <pre><code class="java">for (int i = pieces.size() - 1; i &gt;= 0; i--) {
   Confetti c = pieces.get(i);
   c.update();

@@ -16,8 +16,8 @@
 <div class="links"><a class="btn" href="../demos/real-cost/index.html">Try it live</a></div>
 
 <h2>Description</h2>
-<p>My semester project topic was affordable education. Average private tuition is $46,350 a year before housing or food, and Americans owe about $1.6 trillion in student loans. My audience is students around 17 to 24, especially first-gen kids and people at expensive art schools like Columbia, who sign loan paperwork without really knowing what it means later.</p>
-<p>Instead of a page of text, I made a short click-through site. You pick what kind of school you're looking at (community college, in-state, out-of-state or private), drag a slider for how much you'd borrow, and it shows your four-year cost, your monthly payment and how much you'd pay back in total. After that there's a bar chart from Pew research (29% of grads with loans say they're living comfortably vs 53% without) and a last screen with tips and sources.</p>
+<p>My topic for the semester project was affordable education. Private school tuition is like $46,350 a year on average, and that's before housing or food. Americans owe about $1.6 trillion in student loans total. I made this for students around my age (17 to 24), especially first-gen kids and people at expensive art schools like Columbia, because a lot of us sign loan stuff without really knowing what it means later.</p>
+<p>I didn't want it to just be a bunch of text, so it's a short site you click through. You pick the type of school (community college, in-state, out-of-state or private), then use a slider for how much you'd take out in loans. It shows the 4 year cost, the monthly payment and what you'd pay back total. Then there's a bar chart with Pew data (29% of grads with loans say they're living comfortably vs 53% without loans), and the last page has tips and my sources.</p>
 
 <figure class=""><img src="../images/realcost-1.png" alt="Intro screen of The Real Cost with the 1.6 trillion dollar stat" loading="lazy"><figcaption>Screen 1: the intro</figcaption></figure>
 <div class="pair">
@@ -25,9 +25,9 @@
 <figure class=""><img src="../images/realcost-3.png" alt="Loan calculator with borrow slider and monthly payment" loading="lazy"><figcaption>Screen 3: the loan calculator</figcaption></figure>
 </div>
 
-<h2>How I solved it</h2>
-<p>I planned the flow first (below) so I knew exactly what screens I needed. Every screen is a <code>&lt;section class="screen"&gt;</code> in one HTML file, and a single <code>show()</code> function hides all of them and turns on the one you clicked. That way I didn't need five separate pages.</p>
-<p>The hardest part was the loan math. I used the standard loan payment formula with a fixed 6.5% rate over 10 years (120 months), and the slider's <code>input</code> event re-runs it every time you drag, so the numbers update live. I stored the tuition numbers in an object so each school card just looks up its own price.</p>
+<h2>How I made it</h2>
+<p>I made the flow chart first (it's further down) so I knew what screens I needed. All the screens are in one HTML file as <code>&lt;section class="screen"&gt;</code> tags, and my <code>show()</code> function hides all of them and then shows whichever one you clicked to. I didn't want to make 5 separate pages.</p>
+<p>The loan math took me the longest. I used the normal loan payment formula with a 6.5% rate over 10 years (120 months). The slider has an <code>input</code> event so it recalculates every time you move it. The tuition numbers are in an object, so each school card just grabs its own price.</p>
 <pre><code class="js">const tuition = {
   cc: 4210 * 2 + 12290 * 2,   // 2 years community college + 2 years in-state
   instate: 12290 * 4,
@@ -38,7 +38,7 @@
 // 10-year loan at an example 6.5% rate
 const r = 0.065 / 12, months = 120;
 const monthly = loan * r / (1 - Math.pow(1 + r, -months));</code></pre>
-<p>I also had the site react to your choice. If you borrow more than $25,000 it tells you that's more than the typical borrower owes.</p>
+<p>If you borrow more than $25,000 it also tells you that's more than what the typical borrower owes.</p>
 
 <h2>Flow chart</h2>
 <figure class="narrow"><img src="../images/realcost-diagram.png" alt="Flow chart of the five screens" loading="lazy"><figcaption>How the screens connect</figcaption></figure>

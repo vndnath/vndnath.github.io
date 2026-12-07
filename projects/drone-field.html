@@ -16,11 +16,11 @@
 <div class="links"><a class="btn" href="../code/DroneField.pde.txt">View full code</a></div>
 
 <h2>Description</h2>
-<p>For the sound assignment I made something closer to the music I actually make: a dark, slow drone. It has three triangle-wave oscillators (root, fifth and octave) plus a quiet pink noise layer. Moving the mouse left and right changes the pitch, and up and down makes the voices drift out of tune with each other, which makes it sound uneasy. Clicking picks a new random chord, <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> turn voices on and off, and <kbd>n</kbd> toggles the noise.</p>
+<p>For the sound one I wanted to make something closer to my own music, so it's a dark, slow drone. There are 3 triangle wave oscillators (root, fifth and octave) and some quiet pink noise. Mouse left/right changes the pitch and up/down makes the voices go out of tune with each other, which sounds kind of uneasy. Click for a new random chord, <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> turn the voices on and off, and <kbd>n</kbd> is the noise.</p>
 <figure class=""><img src="../images/drone.png" alt="Three colored wobbly rings on a black background" loading="lazy"><figcaption>Each ring is one voice. Bigger ring means higher pitch</figcaption></figure>
 
-<h2>How I solved it</h2>
-<p>I used the Processing Sound library and stored the three oscillators in an array so I could control them in one loop. Each voice's frequency is the base pitch times its ratio, plus a slow sine wobble. That wobble is what makes it feel alive instead of a flat tone.</p>
+<h2>How I made it</h2>
+<p>I used the Processing Sound library and put the 3 oscillators in an array so I could control all of them in one loop. Each voice's frequency is the base pitch times its ratio, plus a slow wobble using <code>sin()</code>. Without the wobble it just sounded like a flat beep.</p>
 <pre><code class="java">float base   = map(mouseX, 0, width, 55, 220);   // low drone range
 float detune = map(mouseY, 0, height, 0, 6);     // Hz of drift
 
@@ -31,7 +31,7 @@ for (int i = 0; i &lt; voices.length; i++) {
   voices[i].amp(on[i] ? 0.15 : 0);
   if (on[i]) drawRing(f, wobble, colors[i], i);
 }</code></pre>
-<p>For the visuals, each voice draws a ring. Its size comes from the frequency, and the wobble amount bends its shape, so what you see matches what you hear. Instead of clearing the background, I draw a see-through black rectangle every frame, so the rings leave faint trails.</p>
+<p>Each voice also draws a ring. Higher pitch makes it bigger, and the wobble bends the shape. I don't fully clear the background, I draw a see-through black rectangle every frame instead, so the rings leave trails.</p>
 
 <h2>Technologies</h2>
 <ul><li>Processing (Java) + Processing Sound library (TriOsc, PinkNoise)</li><li>Arrays, map(), sin(), beginShape / vertex, ternary operator</li></ul>

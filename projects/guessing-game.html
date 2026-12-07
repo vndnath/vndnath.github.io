@@ -16,14 +16,14 @@
 <div class="links"><a class="btn" href="../demos/guessing-game/index.html">Play it</a></div>
 
 <h2>Description</h2>
-<p>A small number guessing game and my first real JavaScript project. The computer picks a secret number from 1 to 10, you type a guess, and it says if you're too high, too low or right. It counts your guesses and has a play again button.</p>
+<p>A number guessing game, and the first real thing I made in JavaScript. It picks a number from 1 to 10, you guess, and it tells you if you're too high, too low or right. It also counts your guesses and has a play again button.</p>
 <div class="pair">
 <figure class=""><img src="../images/guess-1.png" alt="Guessing game showing 9 is too high" loading="lazy"><figcaption>Wrong guess</figcaption></figure>
 <figure class=""><img src="../images/guess-2.png" alt="Guessing game showing you win" loading="lazy"><figcaption>Right guess</figcaption></figure>
 </div>
 
-<h2>How I solved it</h2>
-<p>I drew out the logic first (flow chart below). The main part is one function, <code>checkGuess()</code>. It first checks that the input is actually a number from 1 to 10, because without that, typing nothing or 50 would still count as a guess. Then an <code>if / else if / else</code> decides which message to show. I change the message's CSS class so wins show up green and misses show up red.</p>
+<h2>How it works</h2>
+<p>I drew the logic out first (the flow chart is below). Most of it is in <code>checkGuess()</code>. It checks that what you typed is actually a number from 1 to 10 first, because before I added that you could type nothing or 50 and it still counted. Then <code>if / else if / else</code> picks the message. I switch the CSS class so a win is green and a miss is red.</p>
 <pre><code class="js">if (guess === secret) {
   message.textContent = &#x27;You win! The number was &#x27; + secret + &#x27;.&#x27;;
   message.className = &#x27;win&#x27;;
@@ -34,7 +34,7 @@
   message.textContent = guess + &#x27; is too high. Try again!&#x27;;
   message.className = &#x27;miss&#x27;;
 }</code></pre>
-<p>The buttons use <code>addEventListener</code> instead of onclick in the HTML, so all the behavior stays in the JavaScript file.</p>
+<p>The buttons use <code>addEventListener</code> instead of onclick in the HTML so all the code stays in the JS file.</p>
 
 <h2>Flow chart</h2>
 <figure class="narrow"><img src="../images/guess-diagram.png" alt="Flow chart of the guessing game logic" loading="lazy"><figcaption>The game loop</figcaption></figure>

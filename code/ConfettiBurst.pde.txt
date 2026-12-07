@@ -48,7 +48,7 @@ void keyPressed() {
   }
 }
 
-// ---------- Confetti class ----------
+// Confetti class
 class Confetti {
   float x, y;        // position
   float xspeed, yspeed;

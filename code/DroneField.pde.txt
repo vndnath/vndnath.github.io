@@ -44,7 +44,7 @@ void draw() {
   float detune = map(mouseY, 0, height, 0, 6);     // Hz of drift
 
   for (int i = 0; i < voices.length; i++) {
-    // each voice slowly wobbles in pitch for a living, uneasy sound
+    // each voice wobbles a little so it doesnt sound flat
     float wobble = sin(frameCount * 0.01 + i * 2) * detune;
     float f = base * ratios[i] + wobble;
     voices[i].freq(f);
@@ -63,7 +63,7 @@ void draw() {
   text("click: new chord   1/2/3: voices   n: noise", 10, 20);
 }
 
-// a wobbly ring whose size follows the pitch and whose shape follows the detune
+// draws a wobbly ring (higher pitch = bigger)
 void drawRing(float f, float wobble, color c, int index) {
   stroke(c, 120);
   strokeWeight(1.5);

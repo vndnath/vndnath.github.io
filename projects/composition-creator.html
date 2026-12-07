@@ -16,11 +16,11 @@
 <div class="links"><a class="btn" href="../code/CompositionCreator.pde.txt">View full code</a></div>
 
 <h2>Description</h2>
-<p>This assignment was about loops, conditionals and functions. My sketch makes a random abstract piece every time you click. It drops 40 shapes on the canvas, picks colors from a palette I made, and puts a dot grid behind them. Press <kbd>g</kbd> to turn the grid off and <kbd>s</kbd> to save the image.</p>
+<p>This assignment was for loops, conditionals and functions. Every time you click it makes a new random abstract piece with 40 shapes, colors from a palette I picked, and a dot grid in the back. <kbd>g</kbd> turns the grid off and <kbd>s</kbd> saves a picture of it.</p>
 <figure class=""><img src="../images/composition.png" alt="Random composition of colored circles, squares and triangles on a dark background" loading="lazy"><figcaption>One of the compositions it made</figcaption></figure>
 
-<h2>How I solved it</h2>
-<p>I wanted each piece to look different but still look like it belonged together, so I limited it to a five-color palette stored in an array and let everything else be random. A <code>for</code> loop runs 40 times and calls my own <code>drawShape()</code> function, which uses <code>if / else if / else</code> to pick a circle, square or triangle. The grid is a nested loop. I used <code>noLoop()</code> so it only draws when you click, otherwise it would just flash new shapes 60 times a second.</p>
+<h2>How it works</h2>
+<p>At first it just looked like random junk, so I limited the colors to 5 in an array and that made them look more like they go together. A <code>for</code> loop runs 40 times and calls <code>drawShape()</code>, a function I wrote that uses <code>if / else if / else</code> to pick a circle, square or triangle. The grid is a nested loop. I had to add <code>noLoop()</code> because without it the shapes just kept flashing 60 times a second.</p>
 <pre><code class="java">void drawShape(float x, float y, float s, color c) {
   int type = int(random(3)); // 0, 1, or 2
   noStroke();
@@ -43,7 +43,7 @@
     ellipse(x, y, s * 1.5, s * 1.5);
   }
 }</code></pre>
-<p>The small white rings use a logical operator (<code>&amp;&amp;</code>) so only some of the small shapes get them. It adds detail without cluttering the big shapes.</p>
+<p>The little white rings use <code>&amp;&amp;</code> so only some of the small shapes get one. I didn't want them on the big shapes because it got too busy.</p>
 
 <h2>Flow chart</h2>
 <figure class="narrow"><img src="../images/comp-diagram.png" alt="Flow chart of how a composition is drawn" loading="lazy"><figcaption>What happens on each click</figcaption></figure>
