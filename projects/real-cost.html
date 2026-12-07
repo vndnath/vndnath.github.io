@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Real Cost | Nathanael Wayashe</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="top"><a class="name" href="../index.html">Nathanael Wayashe</a><span class="sub">PROG 102 Portfolio</span></header>
+<main class="project">
+<a class="back" href="../index.html">&larr; All work</a>
+<span class="kind">Semester project</span>
+<h1>The Real Cost</h1>
+<div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+<div class="links"><a class="btn" href="../demos/real-cost/index.html">Try it live</a></div>
+
+<h2>Description</h2>
+<p>My semester project topic was affordable education. Average private tuition is $46,350 a year before housing or food, and Americans owe about $1.6 trillion in student loans. My audience is students around 17 to 24, especially first-gen kids and people at expensive art schools like Columbia, who sign loan paperwork without really knowing what it means later.</p>
+<p>Instead of a page of text, I made a short click-through site. You pick what kind of school you're looking at (community college, in-state, out-of-state or private), drag a slider for how much you'd borrow, and it shows your four-year cost, your monthly payment and how much you'd pay back in total. After that there's a bar chart from Pew research (29% of grads with loans say they're living comfortably vs 53% without) and a last screen with tips and sources.</p>
+
+<figure class=""><img src="../images/realcost-1.png" alt="Intro screen of The Real Cost with the 1.6 trillion dollar stat" loading="lazy"><figcaption>Screen 1: the intro</figcaption></figure>
+<div class="pair">
+<figure class=""><img src="../images/realcost-2.png" alt="School picker with four school type cards" loading="lazy"><figcaption>Screen 2: pick a school</figcaption></figure>
+<figure class=""><img src="../images/realcost-3.png" alt="Loan calculator with borrow slider and monthly payment" loading="lazy"><figcaption>Screen 3: the loan calculator</figcaption></figure>
+</div>
+
+<h2>How I solved it</h2>
+<p>I planned the flow first (below) so I knew exactly what screens I needed. Every screen is a <code>&lt;section class="screen"&gt;</code> in one HTML file, and a single <code>show()</code> function hides all of them and turns on the one you clicked. That way I didn't need five separate pages.</p>
+<p>The hardest part was the loan math. I used the standard loan payment formula with a fixed 6.5% rate over 10 years (120 months), and the slider's <code>input</code> event re-runs it every time you drag, so the numbers update live. I stored the tuition numbers in an object so each school card just looks up its own price.</p>
+<pre><code class="js">const tuition = {
+  cc: 4210 * 2 + 12290 * 2,   // 2 years community college + 2 years in-state
+  instate: 12290 * 4,
+  outstate: 32730 * 4,
+  private: 46350 * 4
+};
+
+// 10-year loan at an example 6.5% rate
+const r = 0.065 / 12, months = 120;
+const monthly = loan * r / (1 - Math.pow(1 + r, -months));</code></pre>
+<p>I also had the site react to your choice. If you borrow more than $25,000 it tells you that's more than the typical borrower owes.</p>
+
+<h2>Flow chart</h2>
+<figure class="narrow"><img src="../images/realcost-diagram.png" alt="Flow chart of the five screens" loading="lazy"><figcaption>How the screens connect</figcaption></figure>
+<figure class=""><img src="../images/realcost-4.png" alt="Bar chart screen comparing grads with and without loans" loading="lazy"><figcaption>Screen 4: life after school</figcaption></figure>
+
+<h2>Technologies</h2>
+<ul><li>HTML for the five screens</li><li>CSS for the layout, cards and the animated bar chart</li><li>JavaScript for switching screens, the slider and the loan formula</li><li>Data from College Board (2026) and Pew Research Center (2024)</li></ul>
+
+<nav class="pager"><a href="guessing-game.html">&larr; Guessing Game</a><a href="composition-creator.html">Composition Creator &rarr;</a></nav>
+</main>
+<footer>Nathanael Wayashe · Columbia College Chicago · Fall 2026</footer>
+</body>
+</html>

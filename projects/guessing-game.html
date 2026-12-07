@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guessing Game | Nathanael Wayashe</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="top"><a class="name" href="../index.html">Nathanael Wayashe</a><span class="sub">PROG 102 Portfolio</span></header>
+<main class="project">
+<a class="back" href="../index.html">&larr; All work</a>
+<span class="kind">Assignment</span>
+<h1>Guessing Game</h1>
+<div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+<div class="links"><a class="btn" href="../demos/guessing-game/index.html">Play it</a></div>
+
+<h2>Description</h2>
+<p>A small number guessing game and my first real JavaScript project. The computer picks a secret number from 1 to 10, you type a guess, and it says if you're too high, too low or right. It counts your guesses and has a play again button.</p>
+<div class="pair">
+<figure class=""><img src="../images/guess-1.png" alt="Guessing game showing 9 is too high" loading="lazy"><figcaption>Wrong guess</figcaption></figure>
+<figure class=""><img src="../images/guess-2.png" alt="Guessing game showing you win" loading="lazy"><figcaption>Right guess</figcaption></figure>
+</div>
+
+<h2>How I solved it</h2>
+<p>I drew out the logic first (flow chart below). The main part is one function, <code>checkGuess()</code>. It first checks that the input is actually a number from 1 to 10, because without that, typing nothing or 50 would still count as a guess. Then an <code>if / else if / else</code> decides which message to show. I change the message's CSS class so wins show up green and misses show up red.</p>
+<pre><code class="js">if (guess === secret) {
+  message.textContent = &#x27;You win! The number was &#x27; + secret + &#x27;.&#x27;;
+  message.className = &#x27;win&#x27;;
+} else if (guess &lt; secret) {
+  message.textContent = guess + &#x27; is too low. Try again!&#x27;;
+  message.className = &#x27;miss&#x27;;
+} else {
+  message.textContent = guess + &#x27; is too high. Try again!&#x27;;
+  message.className = &#x27;miss&#x27;;
+}</code></pre>
+<p>The buttons use <code>addEventListener</code> instead of onclick in the HTML, so all the behavior stays in the JavaScript file.</p>
+
+<h2>Flow chart</h2>
+<figure class="narrow"><img src="../images/guess-diagram.png" alt="Flow chart of the guessing game logic" loading="lazy"><figcaption>The game loop</figcaption></figure>
+
+<h2>Technologies</h2>
+<ul><li>HTML, CSS, JavaScript</li><li>Math.random(), parseInt(), input validation, DOM, event listeners</li></ul>
+
+<nav class="pager"><a href="drone-field.html">&larr; Drone Field</a><a href="real-cost.html">The Real Cost &rarr;</a></nav>
+</main>
+<footer>Nathanael Wayashe · Columbia College Chicago · Fall 2026</footer>
+</body>
+</html>

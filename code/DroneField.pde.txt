@@ -1,0 +1,100 @@
+// Drone Field (experimental piece)
+// by Nathanael Wayashe, October 2026
+//
+// A playable drone made of three slightly detuned oscillators and pink noise.
+//   mouseX  = base pitch
+//   mouseY  = how far apart the voices drift (detune)
+//   click   = pick a new random chord
+//   1, 2, 3 = turn each voice on/off
+//   n       = turn the noise layer on/off
+
+import processing.sound.*;
+
+TriOsc[] voices = new TriOsc[3];
+boolean[] on = {true, true, true};
+float[] ratios = {1.0, 1.5, 2.0};   // root, fifth, octave to start
+PinkNoise noise;
+boolean noiseOn = true;
+
+color[] colors = {
+  color(200, 90, 90),
+  color(220, 180, 100),
+  color(120, 170, 220)
+};
+
+void setup() {
+  size(800, 800);
+  for (int i = 0; i < voices.length; i++) {
+    voices[i] = new TriOsc(this);
+    voices[i].play();
+  }
+  noise = new PinkNoise(this);
+  noise.play();
+  noFill();
+}
+
+void draw() {
+  // slow fade instead of a full clear, so the rings leave trails
+  fill(10, 10, 14, 25);
+  noStroke();
+  rect(0, 0, width, height);
+  noFill();
+
+  float base   = map(mouseX, 0, width, 55, 220);   // low drone range
+  float detune = map(mouseY, 0, height, 0, 6);     // Hz of drift
+
+  for (int i = 0; i < voices.length; i++) {
+    // each voice slowly wobbles in pitch for a living, uneasy sound
+    float wobble = sin(frameCount * 0.01 + i * 2) * detune;
+    float f = base * ratios[i] + wobble;
+    voices[i].freq(f);
+    voices[i].amp(on[i] ? 0.15 : 0);
+
+    if (on[i]) {
+      drawRing(f, wobble, colors[i], i);
+    }
+  }
+
+  noise.amp(noiseOn ? 0.03 : 0);
+  if (noiseOn) drawGrain();
+
+  fill(200);
+  noStroke();
+  text("click: new chord   1/2/3: voices   n: noise", 10, 20);
+}
+
+// a wobbly ring whose size follows the pitch and whose shape follows the detune
+void drawRing(float f, float wobble, color c, int index) {
+  stroke(c, 120);
+  strokeWeight(1.5);
+  float r = map(f, 55, 440, 80, 380);
+  beginShape();
+  for (float a = 0; a < TWO_PI; a += 0.05) {
+    float bump = sin(a * (index + 3) + frameCount * 0.02) * wobble * 4;
+    vertex(width/2 + cos(a) * (r + bump), height/2 + sin(a) * (r + bump));
+  }
+  endShape(CLOSE);
+}
+
+// random specks to show the noise layer
+void drawGrain() {
+  stroke(255, 40);
+  strokeWeight(1);
+  for (int i = 0; i < 80; i++) {
+    point(random(width), random(height));
+  }
+}
+
+void mousePressed() {
+  // pick new intervals for the upper two voices
+  float[] choices = {1.2, 1.25, 1.333, 1.5, 1.6, 2.0, 2.4, 3.0};
+  ratios[1] = choices[int(random(choices.length))];
+  ratios[2] = choices[int(random(choices.length))] * 1.5;
+}
+
+void keyPressed() {
+  if (key == '1') on[0] = !on[0];
+  if (key == '2') on[1] = !on[1];
+  if (key == '3') on[2] = !on[2];
+  if (key == 'n') noiseOn = !noiseOn;
+}

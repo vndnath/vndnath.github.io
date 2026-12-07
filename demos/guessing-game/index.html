@@ -1,0 +1,26 @@
+<!-- author: Nathanael Wayashe, October 2026 -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+  <title>Guessing Game</title>
+</head>
+<body>
+  <div class="card">
+    <h1>Guess the Number</h1>
+    <p>I'm thinking of a number between 1 and 10.</p>
+
+    <input type="number" id="guess" min="1" max="10" placeholder="1-10">
+    <button class="submit" id="submit">Submit</button>
+
+    <p id="message"></p>
+    <p id="attempts">Guesses: 0</p>
+
+    <button class="reset" id="reset">Play again</button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,99 @@
+// Confetti Burst
+// Click anywhere to launch a burst of confetti.
+// Press 'c' to clear the screen.
+
+ArrayList<Confetti> pieces = new ArrayList<Confetti>();
+
+color[] palette = {
+  color(232, 72, 85),
+  color(255, 180, 0),
+  color(26, 147, 111),
+  color(80, 140, 255),
+  color(240, 235, 216)
+};
+
+void setup() {
+  size(800, 600);
+  rectMode(CENTER);
+}
+
+void draw() {
+  background(20);
+
+  // update and draw every piece, backwards so we can remove safely
+  for (int i = pieces.size() - 1; i >= 0; i--) {
+    Confetti c = pieces.get(i);
+    c.update();
+    c.display();
+    if (c.isOffScreen()) {
+      pieces.remove(i);
+    }
+  }
+
+  fill(255);
+  textSize(14);
+  text("Click to launch confetti  |  pieces: " + pieces.size(), 10, 20);
+}
+
+void mousePressed() {
+  // make 60 new Confetti objects at the mouse
+  for (int i = 0; i < 60; i++) {
+    pieces.add(new Confetti(mouseX, mouseY));
+  }
+}
+
+void keyPressed() {
+  if (key == 'c') {
+    pieces.clear();
+  }
+}
+
+// ---------- Confetti class ----------
+class Confetti {
+  float x, y;        // position
+  float xspeed, yspeed;
+  float angle, spin; // rotation
+  float w, h;        // size
+  color col;
+  boolean isCircle;
+
+  // constructor: runs once when a new piece is made
+  Confetti(float startX, float startY) {
+    x = startX;
+    y = startY;
+    xspeed = random(-6, 6);
+    yspeed = random(-10, -3);
+    angle = random(TWO_PI);
+    spin = random(-0.2, 0.2);
+    w = random(6, 14);
+    h = random(4, 8);
+    col = palette[int(random(palette.length))];
+    isCircle = random(1) < 0.3;
+  }
+
+  void update() {
+    yspeed += 0.25;      // gravity
+    xspeed *= 0.99;      // air resistance
+    x += xspeed + sin(frameCount * 0.1 + angle) * 0.5; // little wobble
+    y += yspeed;
+    angle += spin;
+  }
+
+  void display() {
+    pushMatrix();
+    translate(x, y);
+    rotate(angle);
+    noStroke();
+    fill(col);
+    if (isCircle) {
+      ellipse(0, 0, w, w);
+    } else {
+      rect(0, 0, w, h);
+    }
+    popMatrix();
+  }
+
+  boolean isOffScreen() {
+    return y > height + 20;
+  }
+}

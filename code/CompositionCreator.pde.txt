@@ -1,0 +1,89 @@
+// Composition Creator
+// Click the mouse to make a new composition
+// Press 's' to save an image, 'g' to turn the grid on/off
+
+// color palette (array of colors)
+color[] palette = {
+  color(232, 72, 85),
+  color(255, 180, 0),
+  color(26, 147, 111),
+  color(17, 75, 95),
+  color(240, 235, 216)
+};
+
+int numShapes = 40;        // how many shapes to draw
+boolean showGrid = true;   // boolean variable for the grid
+
+void setup() {
+  size(800, 800);
+  noLoop(); // only draw when we ask for a new composition
+}
+
+void draw() {
+  background(20);
+
+  // conditional: only draw the grid if showGrid is true
+  if (showGrid) {
+    drawGrid(40);
+  }
+
+  // for loop: draw lots of random shapes
+  for (int i = 0; i < numShapes; i++) {
+    float x = random(width);
+    float y = random(height);
+    float s = random(20, 150);
+    color c = palette[int(random(palette.length))];
+    drawShape(x, y, s, c);
+  }
+}
+
+// nested loop: draws a grid of dots across the canvas
+void drawGrid(int spacing) {
+  stroke(255, 40);
+  strokeWeight(3);
+  for (int x = 0; x < width; x += spacing) {
+    for (int y = 0; y < height; y += spacing) {
+      point(x, y);
+    }
+  }
+}
+
+// function with parameters: draws one random shape
+void drawShape(float x, float y, float s, color c) {
+  int type = int(random(3)); // 0, 1, or 2
+
+  noStroke();
+  fill(c, 200);
+
+  // if / else if / else picks the shape type
+  if (type == 0) {
+    ellipse(x, y, s, s);
+  } else if (type == 1) {
+    rectMode(CENTER);
+    rect(x, y, s, s);
+  } else {
+    triangle(x, y - s/2, x - s/2, y + s/2, x + s/2, y + s/2);
+  }
+
+  // logical operator: small shapes sometimes get an outline ring
+  if (s < 50 && random(1) > 0.5) {
+    noFill();
+    stroke(255);
+    strokeWeight(2);
+    ellipse(x, y, s * 1.5, s * 1.5);
+  }
+}
+
+// click to make a new composition
+void mousePressed() {
+  redraw();
+}
+
+void keyPressed() {
+  if (key == 's') {
+    saveFrame("composition-####.png"); // saves into the sketch folder
+  } else if (key == 'g') {
+    showGrid = !showGrid;
+    redraw();
+  }
+}

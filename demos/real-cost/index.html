@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Real Cost</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+
+  <!-- SCREEN 1: intro -->
+  <section class="screen active" id="s-intro">
+    <p class="tag">an interactive look at affordable education</p>
+    <h1>The <span class="hl">Real</span> Cost</h1>
+    <p class="lead">You got in. Congrats. Now let's talk about the part nobody explains: what it's actually going to cost you.</p>
+    <p class="big-stat">$1.6 trillion</p>
+    <p class="stat-cap">That's how much Americans owe in student loans.</p>
+    <button class="btn" data-go="s-school">Let's see my numbers →</button>
+  </section>
+
+  <!-- SCREEN 2: pick school -->
+  <section class="screen" id="s-school">
+    <p class="step">step 1 of 3</p>
+    <h2>Where are you thinking about going?</h2>
+    <div class="cards" id="school-cards">
+      <button class="card" data-school="cc"><span class="card-title">Community college → transfer</span><span class="card-sub">2 years in-district, then 2 years in-state</span></button>
+      <button class="card" data-school="instate"><span class="card-title">Public, in-state</span><span class="card-sub">state school where you live</span></button>
+      <button class="card" data-school="outstate"><span class="card-title">Public, out-of-state</span><span class="card-sub">state school somewhere else</span></button>
+      <button class="card" data-school="private"><span class="card-title">Private nonprofit</span><span class="card-sub">like a lot of art &amp; music schools</span></button>
+    </div>
+    <div class="fact hidden" id="fact-1"></div>
+    <button class="btn hidden" id="to-borrow" data-go="s-borrow">Next →</button>
+  </section>
+
+  <!-- SCREEN 3: borrow -->
+  <section class="screen" id="s-borrow">
+    <p class="step">step 2 of 3</p>
+    <h2>Four years of tuition: <span class="hl" id="total-cost">$0</span></h2>
+    <p class="note">That's tuition and fees only. Housing, food, and books are extra.</p>
+    <label class="label" for="borrow">How much of that will you cover with loans? <strong id="borrow-pct">50%</strong></label>
+    <input type="range" id="borrow" min="0" max="100" value="50" step="5">
+    <div class="result">
+      <div><p class="r-num" id="loan-amt">$0</p><p class="r-cap">borrowed</p></div>
+      <div><p class="r-num" id="monthly">$0</p><p class="r-cap">per month for 10 years*</p></div>
+      <div><p class="r-num" id="total-paid">$0</p><p class="r-cap">total you pay back</p></div>
+    </div>
+    <p class="note small">*Using an example 6.5% interest rate on a standard 10-year plan.</p>
+    <div class="fact" id="fact-2"></div>
+    <button class="btn" data-go="s-life">Next →</button>
+  </section>
+
+  <!-- SCREEN 4: life after -->
+  <section class="screen" id="s-life">
+    <p class="step">step 3 of 3</p>
+    <h2>What does debt do after graduation?</h2>
+    <p class="lead">Grads ages 25–39 who say they're living comfortably:</p>
+    <div class="bars">
+      <div class="bar-row"><span>with loans</span><div class="bar"><div class="fill coral" style="--w:29%"></div></div><b>29%</b></div>
+      <div class="bar-row"><span>no loans</span><div class="bar"><div class="fill teal" style="--w:53%"></div></div><b>53%</b></div>
+    </div>
+    <p class="note">And 35% of grads with loans say their degree wasn't worth the cost, vs. 16% without loans.</p>
+    <button class="btn" data-go="s-end">What can I do? →</button>
+  </section>
+
+  <!-- SCREEN 5: end -->
+  <section class="screen" id="s-end">
+    <h2>Before you sign anything</h2>
+    <ul class="tips">
+      <li><b>Fill out the FAFSA every year.</b> Aid can bring the real price way below the sticker price.</li>
+      <li><b>Look at net price, not sticker price.</b> Every school has a net price calculator on its site.</li>
+      <li><b>Borrow what you need, not what you're offered.</b> You can turn down part of a loan.</li>
+      <li><b>Think about the path.</b> Starting at community college can cut the bill a lot.</li>
+    </ul>
+    <h3>People disagree on the fix</h3>
+    <p class="note">Some push for free community college, more state funding, or loan forgiveness. Others say colleges need to cut costs, or that more students should look at trade schools. Only 22% of U.S. adults say a four-year degree is worth it if you have to take out loans.</p>
+    <button class="btn ghost" data-go="s-intro" id="restart">Start over</button>
+    <details class="sources">
+      <summary>Sources</summary>
+      <p>College Board, "Trends in College Pricing: Highlights" (2026). research.collegeboard.org/trends/college-pricing/highlights</p>
+      <p>Fry &amp; Cilluffo, "5 Facts About Student Loans," Pew Research Center (Sept. 18, 2024).</p>
+      <p>Fry, Braga &amp; Parker, "Is College Worth It?" Pew Research Center (May 23, 2024).</p>
+    </details>
+  </section>
+
+</main>
+<script src="script.js"></script>
+</body>
+</html>
